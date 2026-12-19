@@ -1,0 +1,31 @@
+{
+  "name": "deploygate",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deterministic pre-deployment policy gate with single-use execution permits and SHA-256 hash-chained audit ledger.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=server run dev",
+    "dev:server": "npm --workspace=server run dev",
+    "dev:client": "npm --workspace=client run dev",
+    "build": "npm --workspace=server run build && npm --workspace=client run build",
+    "build:server": "npm --workspace=server run build",
+    "build:client": "npm --workspace=client run build",
+    "start": "npm --workspace=server run start",
+    "seed": "npm --workspace=server run seed",
+    "seed:prod": "npm --workspace=server run seed:prod",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/supertest": "^6.0.2",
+    "mongodb-memory-server": "^10.1.3",
+    "supertest": "^7.0.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

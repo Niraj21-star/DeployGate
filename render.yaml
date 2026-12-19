@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: deploygate
+    runtime: node
+    plan: free
+    # Include devDependencies so TypeScript, Vite, and Tailwind build even when NODE_ENV=production.
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT automatically at runtime.
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PERMIT_SECRET
+        generateValue: true
+      - key: SIMULATOR_STEP_DELAY_MS
+        value: "400"
+      # Seed script credentials (run `npm run seed:prod` in Render Shell after first deploy).
+      - key: SEED_DEV_EMAIL
+        sync: false
+      - key: SEED_DEV_PASSWORD
+        sync: false
+      - key: SEED_REVIEWER_EMAIL
+        sync: false
+      - key: SEED_REVIEWER_PASSWORD
+        sync: false
+      # Optional build-time variables to display demo credentials on /login (redeploy after changing).
+      - key: VITE_DEMO_DEV_EMAIL
+        sync: false
+      - key: VITE_DEMO_DEV_PASSWORD
+        sync: false
+      - key: VITE_DEMO_REVIEWER_EMAIL
+        sync: false
+      - key: VITE_DEMO_REVIEWER_PASSWORD
+        sync: false
